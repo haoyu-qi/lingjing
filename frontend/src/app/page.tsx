@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { RecordingControls } from '@/components/RecordingControls';
 import { useSidebar } from '@/components/Sidebar/SidebarProvider';
@@ -21,12 +21,16 @@ import { TranscriptRecovery } from '@/components/TranscriptRecovery';
 import { indexedDBService } from '@/services/indexedDBService';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
+import { RecordingModeDialog } from '@/components/RecordingModeDialog';
+import { Mic2, MonitorUp, ShieldCheck } from 'lucide-react';
 
 export default function Home() {
   // Local page state (not moved to contexts)
   const [isRecording, setIsRecordingState] = useState(false);
   const [barHeights, setBarHeights] = useState(['58%', '76%', '58%']);
   const [showRecoveryDialog, setShowRecoveryDialog] = useState(false);
+  const [showRecordingModeDialog, setShowRecordingModeDialog] = useState(false);
+  const [recordingContext, setRecordingContext] = useState<{ mode: 'local' | 'video'; label: string } | null>(null);
 
   // Use contexts for state management
   const { meetingTitle } = useTranscripts();
@@ -41,7 +45,29 @@ export default function Home() {
   const { setIsMeetingActive, isCollapsed: sidebarCollapsed, refetchMeetings } = useSidebar();
   const { modals, messages, showModal, hideModal } = useModalState(transcriptModelConfig);
   const { isRecordingDisabled, setIsRecordingDisabled } = useRecordingStateSync(isRecording, setIsRecordingState, setIsMeetingActive);
-  const { handleRecordingStart } = useRecordingStart(isRecording, setIsRecordingState, showModal);
+  const { handleRecordingStart: startRecording } = useRecordingStart(isRecording, setIsRecordingState, showModal);
+
+  const prepareRecording = useCallback(() => setShowRecordingModeDialog(true), []);
+
+  useEffect(() => {
+    window.addEventListener('start-recording-from-sidebar', prepareRecording);
+    return () => window.removeEventListener('start-recording-from-sidebar', prepareRecording);
+  }, [prepareRecording]);
+
+  const confirmRecordingMode = async (mode: 'local' | 'video', window?: { id: number; title: string; appName: string }) => {
+    sessionStorage.setItem('lingjing_recording_mode', mode);
+    if (mode === 'video' && window) {
+      sessionStorage.setItem('lingjing_video_window_id', String(window.id));
+      sessionStorage.setItem('lingjing_video_window_title', `${window.appName} · ${window.title}`);
+      setRecordingContext({ mode, label: `${window.appName} · ${window.title}` });
+    } else {
+      sessionStorage.removeItem('lingjing_video_window_id');
+      sessionStorage.removeItem('lingjing_video_window_title');
+      setRecordingContext({ mode: 'local', label: '本地会议录音' });
+    }
+    setShowRecordingModeDialog(false);
+    await startRecording();
+  };
 
   // Get handleRecordingStop function and setIsStopping (state comes from global context)
   const { handleRecordingStop, setIsStopping } = useRecordingStop(
@@ -212,7 +238,15 @@ export default function Home() {
         onDelete={deleteRecoverableMeeting}
         onLoadPreview={loadMeetingTranscripts}
       />
+      <RecordingModeDialog open={showRecordingModeDialog} onOpenChange={setShowRecordingModeDialog} onConfirm={confirmRecordingMode} />
       <div className="flex flex-1 overflow-hidden">
+        {recordingState.isRecording && recordingContext && (
+          <div className="fixed left-1/2 top-5 z-20 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-cyan-300/25 bg-slate-950/95 px-4 py-2.5 text-white shadow-[0_16px_50px_rgba(15,23,42,0.28)] backdrop-blur">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-indigo-400/20 text-cyan-300">{recordingContext.mode === 'video' ? <MonitorUp className="h-4 w-4" /> : <Mic2 className="h-4 w-4" />}</span>
+            <div><p className="text-xs font-bold">{recordingContext.mode === 'video' ? '视频会议录音中' : '本地会议录音中'}</p><p className="max-w-64 truncate text-[10px] text-slate-400">{recordingContext.label}</p></div>
+            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+          </div>
+        )}
         <TranscriptPanel
           isProcessingStop={isProcessingStop}
           isStopping={isStopping}
@@ -235,7 +269,7 @@ export default function Home() {
                     <RecordingControls
                       isRecording={recordingState.isRecording}
                       onRecordingStop={(callApi = true) => handleRecordingStop(callApi)}
-                      onRecordingStart={handleRecordingStart}
+                      onRecordingStart={prepareRecording}
                       onTranscriptReceived={() => { }} // Not actually used by RecordingControls
                       onStopInitiated={() => setIsStopping(true)}
                       barHeights={barHeights}

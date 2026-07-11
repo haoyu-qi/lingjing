@@ -28,7 +28,10 @@ export function OcrTimelinePanel({ meetingId, meetingCreatedAt }: { meetingId: s
   const loadWindows = useCallback(async () => {
     const items = await invoke<Array<{ id: number; title: string; appName: string }>>('list_capturable_windows');
     setWindows(items);
-    setWindowId((current) => current && items.some((item) => item.id === current) ? current : items[0]?.id ?? null);
+    const preferred = Number(sessionStorage.getItem('lingjing_video_window_id'));
+    setWindowId((current) => current && items.some((item) => item.id === current)
+      ? current
+      : items.some((item) => item.id === preferred) ? preferred : items[0]?.id ?? null);
   }, []);
 
   useEffect(() => {

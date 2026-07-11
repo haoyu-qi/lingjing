@@ -10,7 +10,7 @@ import { SummaryUpdaterButtonGroup } from './SummaryUpdaterButtonGroup';
 import Analytics from '@/lib/analytics';
 import { useEffect, useRef, useState, RefObject } from 'react';
 import { toast } from 'sonner';
-import { Languages, ChevronDown } from 'lucide-react';
+import { Languages, ChevronDown, FileText, Network, PanelsTopLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { LanguagePickerPopover } from '@/components/LanguagePickerPopover';
@@ -21,6 +21,7 @@ import {
   saveMeetingSummaryLanguage,
   SummaryLanguageStorage,
 } from '@/lib/summary-language-preferences';
+import { SummaryInfoCards, SummaryMindMap } from './SummaryVisualizations';
 
 interface SummaryPanelProps {
   meeting: {
@@ -100,6 +101,7 @@ export function SummaryPanel({
   const [summaryLang, setSummaryLang] = useState<string | null>(null);
   const [summaryLangStorage, setSummaryLangStorage] = useState<SummaryLanguageStorage>('metadata');
   const [langPickerOpen, setLangPickerOpen] = useState(false);
+  const [summaryView, setSummaryView] = useState<'notes' | 'mindmap' | 'cards'>('notes');
   const languageLoadVersionRef = useRef(0);
   const activeMeetingIdRef = useRef(meeting.id);
   const languageSaveVersionRef = useRef(0);
@@ -264,6 +266,21 @@ export function SummaryPanel({
           onChange={onTitleChange}
         /> */}
 
+        {aiSummary && !isSummaryLoading && (
+          <div className="mb-3 flex justify-center">
+            <div className="inline-flex rounded-2xl border border-blue-100 bg-blue-50/70 p-1 shadow-inner">
+              {[
+                { key: 'notes' as const, label: '会议纪要', icon: FileText },
+                { key: 'mindmap' as const, label: '思维导图', icon: Network },
+                { key: 'cards' as const, label: '信息卡片', icon: PanelsTopLeft },
+              ].map((item) => {
+                const Icon = item.icon;
+                return <Button key={item.key} variant={summaryView === item.key ? 'default' : 'ghost'} size="sm" onClick={() => setSummaryView(item.key)} className="rounded-xl"><Icon className="h-4 w-4" />{item.label}</Button>;
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Button groups - only show when summary exists */}
         {aiSummary && !isSummaryLoading && (
           <div className="flex items-center justify-center w-full pt-0 gap-2">
@@ -411,26 +428,28 @@ export function SummaryPanel({
               ) : null}
             </div>
           )}
-          <div className="p-6 w-full">
-            <BlockNoteSummaryView
-              ref={summaryRef}
-              summaryData={aiSummary}
-              onSave={onSaveSummary}
-              onSummaryChange={onSummaryChange}
-              onDirtyChange={onDirtyChange}
-              status={summaryStatus}
-              error={summaryError}
-              onRegenerateSummary={() => {
-                Analytics.trackButtonClick('regenerate_summary', 'meeting_details');
-                onRegenerateSummary();
-              }}
-              meeting={{
-                id: meeting.id,
-                title: meetingTitle,
-                created_at: meeting.created_at
-              }}
-            />
-          </div>
+          {summaryView === 'mindmap' ? (
+            <SummaryMindMap summary={aiSummary} title={meetingTitle} />
+          ) : summaryView === 'cards' ? (
+            <SummaryInfoCards summary={aiSummary} title={meetingTitle} date={meeting.created_at} />
+          ) : (
+            <div className="p-6 w-full">
+              <BlockNoteSummaryView
+                ref={summaryRef}
+                summaryData={aiSummary}
+                onSave={onSaveSummary}
+                onSummaryChange={onSummaryChange}
+                onDirtyChange={onDirtyChange}
+                status={summaryStatus}
+                error={summaryError}
+                onRegenerateSummary={() => {
+                  Analytics.trackButtonClick('regenerate_summary', 'meeting_details');
+                  onRegenerateSummary();
+                }}
+                meeting={{ id: meeting.id, title: meetingTitle, created_at: meeting.created_at }}
+              />
+            </div>
+          )}
           {summaryStatus !== 'idle' && (
             <div className={`mt-4 p-4 rounded-lg ${summaryStatus === 'error' ? 'bg-red-100 text-red-700' :
               summaryStatus === 'completed' ? 'bg-green-100 text-green-700' :

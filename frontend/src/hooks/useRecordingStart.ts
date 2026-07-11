@@ -299,10 +299,10 @@ export function useRecordingStart(
       }
     };
 
-    window.addEventListener('start-recording-from-sidebar', handleDirectStart);
+    window.addEventListener('start-recording-direct', handleDirectStart);
 
     return () => {
-      window.removeEventListener('start-recording-from-sidebar', handleDirectStart);
+      window.removeEventListener('start-recording-direct', handleDirectStart);
     };
   }, [
     isRecording,
