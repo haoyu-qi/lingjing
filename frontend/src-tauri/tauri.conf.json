@@ -112,7 +112,7 @@
     },
     "plugins": {
         "updater": {
-            "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEEyNUZEODcyRTUyMTdCNDgKUldSSWV5SGxjdGhmb2czQ3NiaDlxdHd3bDBvVS91eTBYdk95YlBxa2NtbFVlSHljY0JrZjlicGwK",
+            "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE0NTc3QjcyMjg4NzYzMTUKUldRVlk0Y29jbnRYRkMwaFM4K1hLY09oTE5MQ3hxdXRGSlY2S3Y3QjBPaVBscXVlWFhFbjJ6elEK",
             "endpoints": [
                 "https://github.com/haoyu-qi/lingjing/releases/latest/download/latest.json"
             ]
