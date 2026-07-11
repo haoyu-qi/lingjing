@@ -48,7 +48,7 @@ export function EmptyStateSummary({ onGenerate, hasModel, isGenerating = false }
           </TooltipTrigger>
           {!hasModel && (
             <TooltipContent>
-              <p>Please select a model in Settings first</p>
+              <p>请先在设置中选择模型</p>
             </TooltipContent>
           )}
         </Tooltip>
