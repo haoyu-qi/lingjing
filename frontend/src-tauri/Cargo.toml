@@ -191,6 +191,7 @@ whisper-rs = { version = "0.13.2", optional = true, features = ["raw-api", "meta
 whisper-rs = { version = "0.13.2", optional = true, features = ["raw-api"] }
 futures-channel = "0.3.31"
 xcap = "0.9.6"
+windows = { version = "0.61", features = ["Foundation", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage", "Storage_Streams"] }
 
 # Linux-specific dependencies
 # Default: CPU-only build (no BLAS)
