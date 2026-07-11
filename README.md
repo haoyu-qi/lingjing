@@ -1,271 +1,161 @@
-<div align="center" style="border-bottom: none">
-    <h1>
-        <img src="docs/Meetily-6.png" style="border-radius: 10px;" />
-        <br>
-        Privacy-First AI Meeting Assistant
-    </h1>
-    <a href="https://trendshift.io/repositories/21958" target="_blank"><img src="https://trendshift.io/api/badge/repositories/21958" alt="Zackriya-Solutions%2Fmeetily | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-    <br>
-    <br>
-    <a href="https://github.com/Zackriya-Solutions/meeting-minutes/releases/"><img src="https://img.shields.io/badge/Pre_Release-Link-brightgreen" alt="Pre-Release"></a>
-    <a href="https://github.com/Zackriya-Solutions/meeting-minutes/releases"><img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/zackriya-solutions/meeting-minutes?style=flat">
-</a>
- <a href="https://github.com/Zackriya-Solutions/meeting-minutes/releases"> <img alt="GitHub Downloads (all assets, all releases)" src="https://img.shields.io/github/downloads/zackriya-solutions/meeting-minutes/total?style=plastic"> </a>
-    <a href="https://github.com/Zackriya-Solutions/meeting-minutes/releases"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License"></a>
-    <a href="https://github.com/Zackriya-Solutions/meeting-minutes/releases"><img src="https://img.shields.io/badge/Supported_OS-macOS,_Windows-white" alt="Supported OS"></a>
-    <a href="https://github.com/Zackriya-Solutions/meeting-minutes/releases"><img alt="GitHub Tag" src="https://img.shields.io/github/v/tag/zackriya-solutions/meeting-minutes?include_prereleases&color=yellow">
-</a>
-    <br>
-    <h3>
-    <br>
-    Open Source • Privacy-First • Enterprise-Ready
-    </h3>
-    <p align="center">
-    Get latest <a href="https://www.zackriya.com/meetily-subscribe/"><b>Product updates</b></a> <br><br>
-    <a href="https://meetily.ai"><b>Website</b></a> •
-    <a href="https://www.linkedin.com/company/106363062/"><b>LinkedIn</b></a> •
-    <a href="https://discord.gg/crRymMQBFH"><b>Meetily Discord</b></a> •
-    <a href="https://discord.com/invite/vCFJvN4BwJ"><b>Privacy-First AI</b></a> •
-    <a href="https://www.reddit.com/r/meetily/"><b>Reddit</b></a>
-</p>
-    <p align="center">
+# 灵境 Lingjing
 
-A privacy-first AI meeting assistant that captures, transcribes, and summarizes meetings entirely on your infrastructure. Built by expert AI engineers passionate about data sovereignty and open source solutions. Perfect for enterprises that need advanced meeting intelligence without compromising on privacy, compliance, or control.
+本地优先的 AI 会议助手，可外挂在腾讯会议、飞书、钉钉、Zoom、Teams 和浏览器会议等任意视频会议系统外运行。
 
-</p>
+[![Release](https://img.shields.io/github/v/release/haoyu-qi/lingjing)](https://github.com/haoyu-qi/lingjing/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/haoyu-qi/lingjing/total)](https://github.com/haoyu-qi/lingjing/releases)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.md)
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D4)](https://github.com/haoyu-qi/lingjing/releases/latest)
 
-<p align="center">
-    <img src="docs/meetily_demo.gif" width="650" alt="Meetily Demo" />
-    <br>
-    <a href="https://youtu.be/6FnhSC_eSz8">View full Demo Video</a>
-</p>
+> 当前版本处于 Windows MVP 测试阶段。ASR 与 OCR 模型均在本地运行，首次启动需要联网下载模型。
 
-</div>
+## 核心能力
 
----
+- **本地语音转写**：使用 [Fun-ASR](https://github.com/FunAudioLLM/Fun-ASR) GGUF 模型进行中文优先的本地 ASR。
+- **本地屏幕 OCR**：选择指定会议窗口并截取关键画面，通过 Unlimited-OCR 本地模型识别演示文稿、白板、表格和共享屏幕内容。
+- **外挂任意会议系统**：不依赖会议平台 API，不以机器人身份加入会议。
+- **会议时间线**：将语音转写片段与 OCR 事件按会议相对时间关联。
+- **本地数据存储**：会议、转写、OCR 事件和录音保存在用户设备上。
+- **自动准备模型**：启动后自动下载 Fun-ASR、Unlimited-OCR 及 Fun-ASR Windows 运行时，支持断点续传。
+- **AI 会议总结**：可使用本地 Ollama 或 OpenAI 兼容服务生成纪要与行动项。
+- **自动更新**：客户端从本项目的 GitHub Releases 检查经过签名的更新。
 
-> **Meetily PRO Upgrade Offer** - Meetily PRO is available for users who need enhanced accuracy, advanced exports, custom summary workflows, and team-ready features. Use coupon code **LAUNCH20** for **20% off** until the next Meetily Community Edition release. Speaker diarization is also planned for PRO in mid-June. [Explore Meetily PRO →](https://meetily.ai/pro/)
+## 下载与安装
 
----
+从 [最新 Release](https://github.com/haoyu-qi/lingjing/releases/latest) 下载：
 
-<details>
-<summary>Table of Contents</summary>
-
-- [Introduction](#introduction)
-- [Why Meetily?](#why-meetily)
-- [Features](#features)
-- [Installation](#installation)
-- [Key Features in Action](#key-features-in-action)
-- [System Architecture](#system-architecture)
-- [For Developers](#for-developers)
-- [Meetily PRO](#meetily-pro)
-- [Contributing](#contributing)
-- [License](#license)
-
-</details>
-
-## Introduction
-
-Meetily is a privacy-first AI meeting assistant that runs entirely on your local machine. It captures your meetings, transcribes them in real-time, and generates summaries, all without sending any data to the cloud. This makes it the perfect solution for professionals and enterprises who need to maintain complete control over their sensitive information.
-
-## Why Meetily?
-
-While there are many meeting transcription tools available, this solution stands out by offering:
-
-- **Privacy First:** All processing happens locally on your device.
-- **Cost-Effective:** Uses open-source AI models instead of expensive APIs.
-- **Flexible:** Works offline and supports multiple meeting platforms.
-- **Customizable:** Self-host and modify for your specific needs.
-
-<details>
-<summary>The Privacy Problem</summary>
-
-Meeting AI tools create significant privacy and compliance risks across all sectors:
-
-- **$4.4M average cost per data breach** (IBM 2024)
-- **€5.88 billion in GDPR fines** issued by 2025
-- **400+ unlawful recording cases** filed in California this year
-
-Whether you're a defense consultant, enterprise executive, legal professional, or healthcare provider, your sensitive discussions shouldn't live on servers you don't control. Cloud meeting tools promise convenience but deliver privacy nightmares with unclear data storage practices and potential unauthorized access.
-
-**Meetily solves this:** Complete data sovereignty on your infrastructure, zero vendor lock-in, and full control over your sensitive conversations.
-
-</details>
-
-## Features
-
-- **Local First:** All processing is done on your machine. No data ever leaves your computer.
-- **Real-time Transcription:** Get a live transcript of your meeting as it happens.
-- **AI-Powered Summaries:** Generate summaries of your meetings using powerful language models.
-- **Multi-Platform:** Works on macOS, Windows, and Linux.
-- **Open Source:** Meetily is open source and free to use.
-- **Flexible AI Provider Support:** Choose from Ollama (local), Claude, Groq, OpenRouter, or use your own OpenAI-compatible endpoint.
-
-## Installation
-
-### 🪟 **Windows**
-
-1. Download the latest `x64-setup.exe` from [Releases](https://github.com/Zackriya-Solutions/meeting-minutes/releases/latest)
-2. Run the installer
-
-### 🍎 **macOS**
-
-1. Download `meetily_0.4.0_aarch64.dmg` from [Releases](https://github.com/Zackriya-Solutions/meeting-minutes/releases/latest)
-2. Open the downloaded `.dmg` file
-3. Drag **Meetily** to your Applications folder
-4. Open **Meetily** from Applications folder
-
-### 🐧 **Linux**
-
-Build from source following our detailed guides:
-
-- [Building on Linux](docs/building_in_linux.md)
-- [General Build Instructions](docs/BUILDING.md)
-
-**Quick start:**
-
-```bash
-git clone https://github.com/Zackriya-Solutions/meeting-minutes
-cd meeting-minutes/frontend
-pnpm install
-./build-gpu.sh
+```text
+Lingjing_0.1.0_x64-setup.exe
 ```
 
-## Key Features in Action
+运行安装程序后启动灵境。首次启动会自动下载本地模型，请预留约 9 GB 可用磁盘空间并保持网络连接。下载中断后，下次启动会从已有进度继续。
 
-### 🎯 Local Transcription
+当前安装包仅面向 Windows x64。
 
-Transcribe meetings entirely on your device using **Whisper** or **Parakeet** models. No cloud required.
+## 使用流程
 
-<p align="center">
-    <img src="docs/home.png" width="650" style="border-radius: 10px;" alt="Meetily Demo" />
-</p>
+1. 启动灵境并允许麦克风、系统音频和屏幕录制权限。
+2. 等待 Fun-ASR 与 Unlimited-OCR 模型准备完成。
+3. 选择需要记录的视频会议窗口。
+4. 开始录音，查看实时转写。
+5. 在会议详情中截取窗口画面并执行本地 OCR。
+6. 停止录音后查看转写、OCR 时间线并生成会议总结。
 
-### 📥 Import & Enhance `Beta`
+## 隐私边界
 
-Import existing audio files to generate transcripts, or enhance to re-transcribe any recorded meeting with a different model or language, all processed locally.
+- ASR 和 OCR 不会回退到云端服务。
+- OCR 客户端只允许连接 `127.0.0.1`、`localhost` 或 `::1`。
+- 灵境只采集用户明确选择的会议窗口，不默认采集整个桌面。
+- 使用外部大语言模型生成总结时，相关文本会发送到用户自行配置的服务；需要完全离线时请使用本地 Ollama。
 
-> Contributed by [Jeremi Joslin](https://github.com/jeremi), improved by [Vishnu P S](https://github.com/p-s-vishnu) and [Mohammed Safvan](https://github.com/mohammedsafvan)
+## 模型与运行环境
 
-<p align="center">
-    <img src="docs/meetily-export.gif" width="650" style="border-radius: 10px;" alt="Import and Enhance" />
-</p>
+### Fun-ASR
 
-### 🤖 AI-Powered Summaries
+默认下载以下本地文件：
 
-Generate meeting summaries with your choice of AI provider. **Ollama** (local) is recommended, with support for Claude, Groq, OpenRouter, and OpenAI.
+- `funasr-encoder-f16.gguf`
+- `qwen3-0.6b-q8_0.gguf`
+- `fsmn-vad.gguf`
+- 官方 `llama-funasr-cli.exe` Windows x64 运行时
 
-<p align="center">
-    <img src="docs/summary.png" width="650" style="border-radius: 10px;" alt="Summary generation" />
-</p>
+### Unlimited-OCR
 
-<p align="center">
-    <img src="docs/editor1.png" width="650" style="border-radius: 10px;" alt="Editor Summary generation" />
-</p>
+模型文件会下载到灵境应用数据目录。OCR 推理服务需要本机可用的 NVIDIA/CUDA 与 Python 推理环境；客户端会在服务健康检查通过后开放 OCR 识别。
 
-### 🔒 Privacy-First Design
+## 技术架构
 
-All data stays on your machine. Transcription models, recordings, and transcripts are stored locally.
+```text
+视频会议窗口 ──> xcap 窗口截图 ──> Unlimited-OCR 本地服务 ──> OCR 时间线
+麦克风/系统音频 ──> FFmpeg/音频管线 ──> Fun-ASR GGUF ───────> 转写时间线
+                                                         │
+                                                         └──> 会议总结与行动项
+```
 
-<p align="center">
-    <img src="docs/settings.png" width="650" style="border-radius: 10px;" alt="Local Transcription and storage" />
-</p>
+- 桌面框架：Tauri 2
+- 原生后端：Rust
+- 前端：Next.js、React、TypeScript、Tailwind CSS
+- 本地存储：SQLite 与本地会议文件
+- 窗口采集：xcap
+- ASR：Fun-ASR Nano GGUF
+- OCR：Unlimited-OCR 本地服务
 
-### 🌐 Custom OpenAI Endpoint Support
+详细设计参见：
 
-Use your own OpenAI-compatible endpoint for AI summaries. Perfect for organizations with custom AI infrastructure or preferred providers.
+- [灵境架构说明](docs/lingjing-architecture.md)
+- [Fun-ASR 运行时说明](docs/fun-asr-runtime.md)
+- [产品规格](Product-Spec.md)
 
-<p align="center">
-    <img src="docs/custom.png" width="650" style="border-radius: 10px;" alt="Custom OpenAI Endpoint Configuration" />
-</p>
+## 本地开发
 
-### 🎙️ Professional Audio Mixing
+### 环境要求
 
-Capture microphone and system audio simultaneously with intelligent ducking and clipping prevention.
+- Windows 10/11 x64
+- Node.js 18+
+- pnpm（项目推荐通过 Corepack 调用）
+- Rust stable，MSVC 工具链
+- Visual Studio Build Tools（Desktop development with C++）
+- CMake、LLVM/Clang
 
-<p align="center">
-    <img src="docs/audio.png" width="650" style="border-radius: 10px;" alt="Device selection" />
-</p>
+### 启动开发环境
 
-### ⚡ GPU Acceleration
+```powershell
+git clone https://github.com/haoyu-qi/lingjing.git
+cd lingjing/frontend
+corepack pnpm install
+corepack pnpm tauri dev
+```
 
-Built-in support for hardware acceleration across platforms:
+### 检查代码
 
-- **macOS**: Apple Silicon (Metal) + CoreML
-- **Windows/Linux**: NVIDIA (CUDA), AMD/Intel (Vulkan)
+```powershell
+cd frontend
+corepack pnpm exec tsc --noEmit
+cd ..
+cargo check -p lingjing
+```
 
-Automatically enabled at build time - no configuration needed.
+### 构建 Windows 安装包
 
-## System Architecture
+```powershell
+cd frontend
+corepack pnpm tauri build --bundles nsis
+```
 
-Meetily is a single, self-contained application built with [Tauri](https://tauri.app/). It uses a Rust-based backend to handle all the core logic, and a Next.js frontend for the user interface.
+更新制品需要使用项目维护者持有的 Tauri minisign 私钥签名。私钥不得提交到仓库。
 
-For more details, see the [Architecture documentation](docs/architecture.md).
+## 自动更新发布
 
-## For Developers
+客户端更新地址：
 
-If you want to contribute to Meetily or build it from source, you'll need to have Rust and Node.js installed. For detailed build instructions, please see the [Building from Source guide](docs/BUILDING.md).
+```text
+https://github.com/haoyu-qi/lingjing/releases/latest/download/latest.json
+```
 
-## Meetily Pro
+每个 Release 需要包含：
 
-<p align="center">
-    <img src="docs/pv2.1.png" width="650" style="border-radius: 10px;" alt="Upcoming version" />
-</p>
+- `Lingjing_<version>_x64-setup.exe`
+- `Lingjing_<version>_x64-setup.exe.sig`
+- `latest.json`
 
-**Meetily PRO** is a professional-grade solution with enhanced accuracy and advanced features for serious users and teams. Built on a different codebase with superior transcription models and enterprise-ready capabilities.
+版本号必须同时更新 Tauri 配置和更新清单，并使用灵境对应的私钥签名安装包。
 
-### Community Thank-You Offer
+## 项目来源与致谢
 
-Meetily Community Edition will remain free and open source. PRO exists for users and teams who want a more advanced meeting workflow, including higher transcription accuracy, custom summary templates, advanced exports, auto-meeting detection, and self-hosted deployment options.
+灵境基于 [Zackriya-Solutions/meetily](https://github.com/Zackriya-Solutions/meetily) 进行二次开发，并增加 Fun-ASR、本地 OCR、会议窗口采集、OCR 时间线、自动模型准备和中文产品体验。
 
-For the community that helped Meetily grow, we are making the upgrade easier: use coupon code **LAUNCH20** for **20% off Meetily PRO** until the next Meetily Community Edition release.
+感谢以下开源项目：
 
-Speaker diarization is planned for mid-June, bringing automatic speaker separation to PRO meetings.
+- [Meetily](https://github.com/Zackriya-Solutions/meetily)
+- [Fun-ASR](https://github.com/FunAudioLLM/Fun-ASR)
+- [Unlimited-OCR](https://github.com/baidu/Unlimited-OCR)
+- [Tauri](https://tauri.app/)
+- [FFmpeg](https://ffmpeg.org/)
 
-### Key Advantages Over Community Edition:
+## 参与贡献
 
-- **Enhanced Accuracy**: Superior transcription models for professional-grade accuracy
-- **Custom Summary Templates**: Tailor summaries to your specific workflow and needs
-- **Advanced Export Options**: PDF, DOCX, and Markdown exports with formatting
-- **Auto-detect and Join Meetings**: Automatic meeting detection and joining
-- **Speaker Identification**: Distinguish between speakers automatically *(Coming Soon)*
-- **Chat with Meetings**: AI-powered meeting insights and queries *(Coming Soon)*
-- **Calendar Integration**: Seamless integration with your calendar *(Coming Soon)*
-- **Self-Hosted Deployment**: Deploy on your own infrastructure for teams
-- **GDPR Compliance Built-In**: Privacy by design architecture with complete audit trails
-- **Priority Support**: Dedicated support for PRO users
+欢迎通过 [Issues](https://github.com/haoyu-qi/lingjing/issues) 提交问题与建议，或创建 Pull Request。提交代码前请至少运行 TypeScript 与 Rust 编译检查。
 
-### Who is PRO for?
+## 许可证
 
-- **Professionals** who need the highest accuracy for critical meetings
-- **Teams and organizations** (2-100 users) requiring self-hosted deployment
-- **Power users** who need advanced export formats and custom workflows
-- **Compliance-focused organizations** requiring GDPR readiness
-
-> **Note:** Meetily Community Edition remains **free & open source forever** with local transcription, AI summaries, and core features. PRO is a separate professional solution for users who need enhanced accuracy and advanced capabilities.
-
-For organizations needing 100+ users or managed compliance solutions, explore [Meetily Enterprise](https://meetily.ai/enterprise/).
-
-**Learn more about pricing and features:** [https://meetily.ai/pro/](https://meetily.ai/pro/)
-
-## Contributing
-
-We welcome contributions from the community! If you have any questions or suggestions, please open an issue or submit a pull request. Please follow the established project structure and guidelines. For more details, refer to the [CONTRIBUTING.md](CONTRIBUTING.md) file.
-
-Thanks for all the contributions. Our community is what makes this project possible.
-
-## License
-
-MIT License - Feel free to use this project for your own purposes.
-
-## Acknowledgments
-
-- We borrowed some code from [Whisper.cpp](https://github.com/ggerganov/whisper.cpp).
-- We borrowed some code from [Screenpipe](https://github.com/mediar-ai/screenpipe).
-- We borrowed some code from [transcribe-rs](https://crates.io/crates/transcribe-rs).
-- Thanks to **NVIDIA** for developing the **Parakeet** model.
-- Thanks to [istupakov](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx) for providing the **ONNX conversion** of the Parakeet model.
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/chart?repos=Zackriya-Solutions/meetily&type=date&legend=top-left)](https://www.star-history.com/?repos=Zackriya-Solutions%2Fmeetily&type=date&legend=bottom-right)
+本项目沿用 MIT License，详见 [LICENSE](LICENSE.md)。第三方模型与依赖分别遵循其原始许可证。
