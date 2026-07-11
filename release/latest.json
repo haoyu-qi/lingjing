@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "notes": "灵境 0.1.0：本地 Fun-ASR、Unlimited-OCR、会议窗口采集与中文界面。",
+  "pub_date": "2026-07-11T15:11:00+08:00",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVlk0Y29jbnRYRkU2Vzk3YmlqS25Ic2dsaCtSNTUzUFZuTHk1L05lTHp3WDNhVWhQcXpJR3J6UG1ScTlxSWk2Vi85am5qVXhLZWpYQ0FQK1U1SDVaRnA3QlhYWFM3TndFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzgzNzUzODU4CWZpbGU6TGluZ2ppbmdfMC4xLjBfeDY0LXNldHVwLmV4ZQowSHE2TE5RMHpidEpHbzZEY1I5YTg1amhhVWdSejFnOS9UYTgrNkdnWE9sUjJnN3Z6VGdTWEFyYlY3QTEyc01NOVBkeVQzVXNRenEwSkJnYkczTmVCZz09Cg==",
+      "url": "https://github.com/haoyu-qi/lingjing/releases/download/v0.1.0/Lingjing_0.1.0_x64-setup.exe"
+    }
+  }
+}
