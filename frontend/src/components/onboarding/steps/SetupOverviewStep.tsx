@@ -46,7 +46,7 @@ export function SetupOverviewStep() {
   return (
     <OnboardingContainer
       title="Setup Overview"
-      description="Meetily requires that you download the Transcription & Summarization AI models for the software to work."
+      description="灵境需要下载本地转写与总结模型后才能完整工作。"
       step={2}
       totalSteps={isMac ? 4 : 3}
     >

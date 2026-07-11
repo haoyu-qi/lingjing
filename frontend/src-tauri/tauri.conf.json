@@ -1,18 +1,18 @@
 {
     "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-    "productName": "meetily",
-    "version": "0.4.0",
-    "identifier": "com.meetily.ai",
+    "productName": "Lingjing",
+    "version": "0.1.0",
+    "identifier": "com.lingjing.ai",
     "build": {
         "frontendDist": "../out",
         "devUrl": "http://localhost:3118",
-        "beforeDevCommand": "pnpm dev",
-        "beforeBuildCommand": "pnpm build"
+        "beforeDevCommand": "corepack pnpm dev",
+        "beforeBuildCommand": "corepack pnpm build"
     },
     "app": {
         "windows": [
             {
-                "title": "meetily",
+                "title": "Lingjing",
                 "width": 1100,
                 "height": 700,
                 "resizable": true,
@@ -112,9 +112,9 @@
     },
     "plugins": {
         "updater": {
-            "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVDQTYzMUQ3ODc5N0M4MkEKUldRcXlKZUgxekdtN09DRkVWSHNpZlJseEVOUmpNd1dDSTNaLzZ3MXJGTnY3WW1pdnlOYjBpbkIK",
+            "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEEyNUZEODcyRTUyMTdCNDgKUldSSWV5SGxjdGhmb2czQ3NiaDlxdHd3bDBvVS91eTBYdk95YlBxa2NtbFVlSHljY0JrZjlicGwK",
             "endpoints": [
-                "https://github.com/Zackriya-Solutions/meeting-minutes/releases/latest/download/latest.json"
+                "https://github.com/haoyu-qi/lingjing/releases/latest/download/latest.json"
             ]
         }
     }

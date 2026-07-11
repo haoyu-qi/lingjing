@@ -474,7 +474,7 @@ export function DownloadProgressStep() {
   return (
     <OnboardingContainer
       title="Getting things ready"
-      description="You can start using Meetily after downloading the Transcription Engine."
+      description="本地转写引擎下载完成后即可开始使用灵境。"
       step={3}
       totalSteps={isMac ? 4 : 3}
     >

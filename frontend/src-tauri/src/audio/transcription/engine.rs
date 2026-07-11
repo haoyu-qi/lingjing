@@ -13,7 +13,8 @@ use tauri::{AppHandle, Manager, Runtime};
 
 // Transcription engine abstraction to support multiple providers
 pub enum TranscriptionEngine {
-    Whisper(Arc<crate::whisper_engine::WhisperEngine>),  // Direct access (backward compat)
+    #[cfg(feature = "legacy-whisper")]
+    Whisper(Arc<crate::whisper_engine::WhisperEngine>),
     Parakeet(Arc<crate::parakeet_engine::ParakeetEngine>), // Direct access (backward compat)
     Provider(Arc<dyn TranscriptionProvider>),  // Trait-based (preferred for new code)
 }
@@ -22,6 +23,7 @@ impl TranscriptionEngine {
     /// Check if the engine has a model loaded
     pub async fn is_model_loaded(&self) -> bool {
         match self {
+            #[cfg(feature = "legacy-whisper")]
             Self::Whisper(engine) => engine.is_model_loaded().await,
             Self::Parakeet(engine) => engine.is_model_loaded().await,
             Self::Provider(provider) => provider.is_model_loaded().await,
@@ -31,6 +33,7 @@ impl TranscriptionEngine {
     /// Get the current model name
     pub async fn get_current_model(&self) -> Option<String> {
         match self {
+            #[cfg(feature = "legacy-whisper")]
             Self::Whisper(engine) => engine.get_current_model().await,
             Self::Parakeet(engine) => engine.get_current_model().await,
             Self::Provider(provider) => provider.get_current_model().await,
@@ -40,6 +43,7 @@ impl TranscriptionEngine {
     /// Get the provider name for logging
     pub fn provider_name(&self) -> &str {
         match self {
+            #[cfg(feature = "legacy-whisper")]
             Self::Whisper(_) => "Whisper (direct)",
             Self::Parakeet(_) => "Parakeet (direct)",
             Self::Provider(provider) => provider.provider_name(),
@@ -71,16 +75,16 @@ pub async fn validate_transcription_model_ready<R: Runtime>(app: &AppHandle<R>) 
         Ok(None) => {
             info!("📝 No transcript config found, defaulting to parakeet");
             crate::api::api::TranscriptConfig {
-                provider: "parakeet".to_string(),
-                model: crate::config::DEFAULT_PARAKEET_MODEL.to_string(),
+                provider: "funAsr".to_string(),
+                model: crate::config::DEFAULT_FUN_ASR_MODEL.to_string(),
                 api_key: None,
             }
         }
         Err(e) => {
             warn!("⚠️ Failed to get transcript config: {}, defaulting to parakeet", e);
             crate::api::api::TranscriptConfig {
-                provider: "parakeet".to_string(),
-                model: crate::config::DEFAULT_PARAKEET_MODEL.to_string(),
+                provider: "funAsr".to_string(),
+                model: crate::config::DEFAULT_FUN_ASR_MODEL.to_string(),
                 api_key: None,
             }
         }
@@ -88,6 +92,16 @@ pub async fn validate_transcription_model_ready<R: Runtime>(app: &AppHandle<R>) 
 
     // Validate based on provider
     match config.provider.as_str() {
+        "funAsr" => {
+            let provider = crate::audio::transcription::FunAsrProvider::from_app(app)
+                .map_err(|error| format!("Failed to initialize Fun-ASR: {error}"))?;
+            if provider.is_model_loaded().await {
+                Ok(())
+            } else {
+                Err("Fun-ASR is not ready. Download the Fun-ASR Nano GGUF model and install the local runtime from Settings.".to_string())
+            }
+        }
+        #[cfg(feature = "legacy-whisper")]
         "localWhisper" => {
             info!("🔍 Validating Whisper model...");
             // Ensure whisper engine is initialized first
@@ -138,7 +152,7 @@ pub async fn validate_transcription_model_ready<R: Runtime>(app: &AppHandle<R>) 
         other => {
             warn!("❌ Unsupported transcription provider for local recording: {}", other);
             Err(format!(
-                "Provider '{}' is not supported for local transcription. Please select 'localWhisper' or 'parakeet'.",
+                "Provider '{}' is not supported for local transcription. Select Fun-ASR in Settings.",
                 other
             ))
         }
@@ -167,16 +181,16 @@ pub async fn get_or_init_transcription_engine<R: Runtime>(
         Ok(None) => {
             info!("📝 No transcript config found, defaulting to parakeet");
             crate::api::api::TranscriptConfig {
-                provider: "parakeet".to_string(),
-                model: crate::config::DEFAULT_PARAKEET_MODEL.to_string(),
+                provider: "funAsr".to_string(),
+                model: crate::config::DEFAULT_FUN_ASR_MODEL.to_string(),
                 api_key: None,
             }
         }
         Err(e) => {
             warn!("⚠️ Failed to get transcript config: {}, defaulting to parakeet", e);
             crate::api::api::TranscriptConfig {
-                provider: "parakeet".to_string(),
-                model: crate::config::DEFAULT_PARAKEET_MODEL.to_string(),
+                provider: "funAsr".to_string(),
+                model: crate::config::DEFAULT_FUN_ASR_MODEL.to_string(),
                 api_key: None,
             }
         }
@@ -184,6 +198,13 @@ pub async fn get_or_init_transcription_engine<R: Runtime>(
 
     // Initialize the appropriate engine based on provider
     match config.provider.as_str() {
+        "funAsr" => {
+            let provider = crate::audio::transcription::FunAsrProvider::from_app(app)?;
+            if !provider.is_model_loaded().await {
+                return Err("Fun-ASR is not ready. Download the Fun-ASR Nano GGUF model and install the local runtime from Settings.".to_string());
+            }
+            Ok(TranscriptionEngine::Provider(Arc::new(provider)))
+        }
         "parakeet" => {
             info!("🦜 Initializing Parakeet transcription engine");
 
@@ -212,16 +233,19 @@ pub async fn get_or_init_transcription_engine<R: Runtime>(
                 }
             }
         }
-        "localWhisper" | _ => {
+        #[cfg(feature = "legacy-whisper")]
+        "localWhisper" => {
             info!("🎤 Initializing Whisper transcription engine");
             let whisper_engine = get_or_init_whisper(app).await?;
             Ok(TranscriptionEngine::Whisper(whisper_engine))
         }
+        _ => Err("Only Fun-ASR is supported by this Lingjing build.".to_string()),
     }
 }
 
 /// Get or initialize transcription engine using API configuration
 /// Returns Whisper engine if provider is localWhisper, otherwise returns error for non-Whisper providers
+#[cfg(feature = "legacy-whisper")]
 pub async fn get_or_init_whisper<R: Runtime>(
     app: &AppHandle<R>,
 ) -> Result<Arc<crate::whisper_engine::WhisperEngine>, String> {

@@ -674,6 +674,7 @@ pub async fn stop_recording<R: Runtime>(
         _ => {
             // Default to Whisper
             info!("🎤 Unloading Whisper model...");
+            #[cfg(feature = "legacy-whisper")]
             let engine_clone = {
                 let engine_guard = crate::whisper_engine::commands::WHISPER_ENGINE
                     .lock()
@@ -681,6 +682,7 @@ pub async fn stop_recording<R: Runtime>(
                 engine_guard.as_ref().cloned()
             };
 
+            #[cfg(feature = "legacy-whisper")]
             if let Some(engine) = engine_clone {
                 let current_model = engine
                     .get_current_model()

@@ -75,5 +75,7 @@ node_modules/
 experiments/
 .cursor/
 target/
+frontend/.tauri/
+.tools/
 
 frontend/src-tauri/binaries/

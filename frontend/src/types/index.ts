@@ -32,6 +32,21 @@ export interface TranscriptUpdate {
   duration: number;          // Segment duration in seconds
 }
 
+export interface OcrEvent {
+  id: string;
+  meeting_id: string;
+  timestamp_ms: number;
+  window_id?: string | null;
+  text: string;
+  regions_json?: string | null;
+  confidence?: number | null;
+  page_type: string;
+  screenshot_ref?: string | null;
+  engine: string;
+  content_hash: string;
+  created_at: string;
+}
+
 export interface Block {
   id: string;
   type: string;

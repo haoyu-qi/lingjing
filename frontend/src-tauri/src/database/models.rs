@@ -38,6 +38,22 @@ pub struct Transcript {
 }
 
 #[derive(Debug, Clone, FromRow, Serialize, Deserialize)]
+pub struct OcrEvent {
+    pub id: String,
+    pub meeting_id: String,
+    pub timestamp_ms: i64,
+    pub window_id: Option<String>,
+    pub text: String,
+    pub regions_json: Option<String>,
+    pub confidence: Option<f64>,
+    pub page_type: String,
+    pub screenshot_ref: Option<String>,
+    pub engine: String,
+    pub content_hash: String,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, FromRow, Serialize, Deserialize)]
 pub struct SummaryProcess {
     pub meeting_id: String,
     pub status: String,
