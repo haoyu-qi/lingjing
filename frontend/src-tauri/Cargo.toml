@@ -1,6 +1,6 @@
 [package]
 name = "lingjing"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lingjing local-first AI meeting assistant"
 authors = ["Lingjing Contributors"]
 license = "MIT"
