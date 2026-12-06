@@ -1,0 +1,36 @@
+[
+  {
+    "viewport": {
+      "width": 1100,
+      "height": 700
+    },
+    "screens": [
+      "workspace",
+      "preflight",
+      "meeting",
+      "output-preview",
+      "output-stopped",
+      "terminal",
+      "record-cards"
+    ],
+    "pageErrors": [],
+    "leaveBottom": 684
+  },
+  {
+    "viewport": {
+      "width": 900,
+      "height": 700
+    },
+    "screens": [
+      "workspace",
+      "preflight",
+      "meeting",
+      "output-preview",
+      "output-stopped",
+      "terminal",
+      "record-cards"
+    ],
+    "pageErrors": [],
+    "leaveBottom": 684
+  }
+]

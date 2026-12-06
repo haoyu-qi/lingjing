@@ -1,0 +1,24 @@
+{
+  "title": "灵镜 0.2.0 · 原生视频会议",
+  "projectUrl": "https://stitch.google.com/projects/15099149973114754969",
+  "screens": [
+    {
+      "id": "7480054389261345760",
+      "title": "01 · 工作台",
+      "format": "html",
+      "source": "local-prototype"
+    },
+    {
+      "id": "47005965037033705",
+      "title": "02 · 会中主舞台",
+      "format": "html",
+      "source": "local-prototype"
+    },
+    {
+      "id": "9174867341813851826",
+      "title": "03 · 第三方会议接入",
+      "format": "html",
+      "source": "local-prototype"
+    }
+  ]
+}
