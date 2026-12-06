@@ -11,12 +11,17 @@ if ! command -v cargo >/dev/null 2>&1; then
     export CARGO_HOME="$build_tools/cargo" RUSTUP_HOME="$build_tools/rustup"
     export PATH="$CARGO_HOME/bin:$PATH"
 fi
+case "${1:-}" in
+    '') profile=dev; binary_dir=debug ;;
+    --release) profile=release; binary_dir=release ;;
+    *) printf '%s\n' 'Usage: ./build-macos.sh [--release]' >&2; exit 1 ;;
+esac
 export MACOSX_DEPLOYMENT_TARGET=15.0
-cargo build --locked --manifest-path "$native_dir/Cargo.toml" --target-dir "$native_dir/target"
+cargo build --locked --profile "$profile" --manifest-path "$native_dir/Cargo.toml" --target-dir "$native_dir/target"
 
 app="$native_dir/target/preview/Lingjing-0.2.0-native.app"
 mkdir -p "$app/Contents/MacOS"
-install -m 755 "$native_dir/target/debug/lingjing-native" "$app/Contents/MacOS/lingjing-native"
+install -m 755 "$native_dir/target/$binary_dir/lingjing-native" "$app/Contents/MacOS/lingjing-native"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

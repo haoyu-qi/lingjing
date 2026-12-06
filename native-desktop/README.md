@@ -11,7 +11,7 @@
 open target/preview/Lingjing-0.2.0-native.app
 ```
 
-开发包采用临时签名。运行数据默认写入 `~/Library/Application Support/com.lingjing.ai.native-preview`，可用 `LINGJING_NATIVE_DATA_DIR` 指定隔离目录。
+分发测试包前可运行 `./build-macos.sh --release` 生成优化构建。开发包采用临时签名。运行数据默认写入 `~/Library/Application Support/com.lingjing.ai.native-preview`，可用 `LINGJING_NATIVE_DATA_DIR` 指定隔离目录。
 
 - **视频会议**读取系统默认麦克风和扬声器信息。预计人数用来预览 1–9 方局域网直连和 10 方起服务会议的路由，可打开原生会场预览。
 - **会议检测悬浮窗**每两秒按本机可识别的进程检查会议软件。关闭后停止检查。开启麦克风录音由用户操作。
