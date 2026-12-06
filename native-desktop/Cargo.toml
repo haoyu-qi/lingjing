@@ -1,0 +1,22 @@
+[package]
+name = "lingjing-native"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[workspace]
+
+[dependencies]
+chrono = { version = "0.4.42", default-features = false, features = ["clock"] }
+cpal = "=0.15.3"
+eframe = { version = "=0.33.3", default-features = false, features = ["accesskit", "default_fonts", "wgpu"] }
+hound = "=3.5.1"
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+sysinfo = "=0.32.1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+wgpu = { version = "=27.0.1", default-features = false, features = ["metal"] }
