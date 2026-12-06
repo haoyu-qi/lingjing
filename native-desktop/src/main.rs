@@ -119,7 +119,7 @@ fn set_theme(ctx: &egui::Context) {
     style.visuals.panel_fill = PAPER;
     style.visuals.override_text_color = Some(INK);
     style.visuals.selection.bg_fill = Color32::from_rgb(219, 232, 255);
-    style.visuals.widgets.hovered.bg_stroke = Stroke::new(1.0, BLUE);
+    style.visuals.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, BLUE);
     style.spacing.item_spacing = Vec2::new(8.0, 9.0);
     ctx.set_style(style);
 }
@@ -697,7 +697,7 @@ impl eframe::App for App {
 fn card(fill: Color32) -> Frame {
     Frame::new()
         .fill(fill)
-        .stroke(Stroke::new(1.0, BORDER))
+        .stroke(Stroke::new(1.0_f32, BORDER))
         .inner_margin(15)
         .corner_radius(11)
 }
