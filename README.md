@@ -40,4 +40,4 @@ LINGJING_EXEC="$PWD/out/Lingjing-0.3.0-beta.1.app/Contents/MacOS/Lingjing" node 
 
 [桌面设计与验证说明](desktop/README.md) · [许可证](LICENSE.md)
 
-旧版桌面代码和对应构建流程可在 Git 历史中查看。仓库已有的 `backend/`、`prototypes/`、历史文档和 Windows 更新清单均不参与新版客户端构建。
+旧版桌面代码、交互原型和构建流程可在 Git 历史中查看。历史需求、设计资料及 `backend/` 不参与新版客户端构建。

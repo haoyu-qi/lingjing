@@ -1,8 +1,8 @@
 # 灵镜 0.2.0 界面审阅
 
-[Google Stitch 新项目](https://stitch.google.com/projects/15099149973114754969) · [本地双视口截图](index.html) · [产品需求](../../lingjing-0.2.0-prd.md) · [原型及启动说明](../../../prototypes/lingjing-0.2.0/README.md)
+[Google Stitch 新项目](https://stitch.google.com/projects/15099149973114754969) · [本地双视口截图](index.html) · [产品需求](../../lingjing-0.2.0-prd.md)
 
-工作台、会中主舞台和第三方会议接入使用原型 HTML 导入 Stitch，三屏均已确认在新画布中。其他页面与状态可在本地交互原型审阅。
+工作台、会中主舞台和第三方会议接入使用原型 HTML 导入 Stitch，三屏均已确认在新画布中。此页仅保留旧版设计记录，当前客户端请查看[桌面端说明](../../../desktop/README.md)。
 
 工作台使用浅色界面和蓝色主操作。会场用深色舞台、可收起的浅色侧栏和单一红色离会控件。第三方会议接入以合成预览为主区，节目来源、设备和启停集中在相邻面板。所有演示记录、成员名称和通话地址均为虚构配置。
 
