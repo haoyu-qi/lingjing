@@ -1,0 +1,103 @@
+/* Adapted from Nous Research Hermes Desktop, src/themes/portal.ts,
+   redesign/tokens/{raw,shape,color}.css and portal-composer.css.
+   MIT, copyright 2025 Nous Research. See licenses/hermes-agent.txt. */
+@font-face {
+  font-family: Oswald;
+  src: url('../assets/Oswald.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mona;
+  src: url('../assets/MonaSans.ttf') format('truetype');
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --body: Mona, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --display: Oswald, 'PingFang SC', sans-serif;
+  --mono: 'SF Mono', Menlo, monospace;
+  --rail: 54px;
+  --band: 60px;
+  --portal-radius-frame: 15px;
+  --portal-radius-surface: 6px;
+  --portal-radius-composer: 12px;
+  --portal-surface-brand: #0000f2;
+  --portal-spectrum-red: #aa1515;
+  --portal-spectrum-yellow: #ddd61c;
+}
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f2f2f5;
+  --muted: #a4a5c0;
+  --secondary: #cbcbdf;
+  --faint: #898ba8;
+  --base: #07071a;
+  --outer: #040413;
+  --panel: #0d0d23;
+  --fill: #171735;
+  --menu: #16162d;
+  --sheet: #0b0b22;
+  --ground: #060616;
+  --composer: #151531;
+  --rim: rgb(182 185 255 / 0.12);
+  --hair: rgb(187 192 255 / 0.085);
+  --hover: rgb(187 192 255 / 0.08);
+  --chrome: rgb(174 184 252 / 0.06);
+  --selected: rgb(94 102 255 / 0.17);
+  --accent: #a3acff;
+  --action: #3838ec;
+  --green: #42d697;
+  --danger: #ff8996;
+  --shadow: 0 12px 44px #0005;
+  --aurora: rgb(36 97 238 / 0.25);
+  --veil: rgb(3 3 14 / 0.65);
+  --haze: #141443;
+  --shine: #3b5dd1;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --ink: #171719;
+  --muted: #60647d;
+  --secondary: #3d3d53;
+  --faint: #686981;
+  --base: #f5f6fd;
+  --outer: #e7e9f8;
+  --panel: #fff;
+  --fill: #f1f2f8;
+  --menu: #fff;
+  --sheet: #fff;
+  --ground: #f6f7fc;
+  --composer: #fff;
+  --rim: #25256821;
+  --hair: #1c1c5912;
+  --hover: #5154900d;
+  --chrome: #47477c0b;
+  --selected: #3f4cf21a;
+  --accent: #3434c4;
+  --action: #2828e7;
+  --green: #00835b;
+  --danger: #b3293d;
+  --shadow: 0 8px 30px #4848801f;
+  --aurora: #c6cfff99;
+  --veil: rgb(38 38 67 / 0.3);
+  --haze: #e6eaff;
+  --shine: #a0aeff;
+}
+.portal-composer-edge {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0.58;
+  background: linear-gradient(
+    to right,
+    var(--portal-surface-brand),
+    var(--portal-spectrum-red) 84.135%,
+    var(--portal-spectrum-yellow)
+  );
+}
+.composer:focus-within .portal-composer-edge {
+  opacity: 1;
+}
